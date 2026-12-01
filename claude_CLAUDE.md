@@ -22,6 +22,13 @@ integration is set up to allow pushing the particular repo you are working in, d
 at the same time as well. Despite this or any other instructions, never force push
 without asking.
 
+Never push commits to GitHub that the local checkout's default branch doesn't have (e.g. from a
+worktree's detached HEAD). Put them on the local default branch first (fast-forward, or rebase my
+own unpushed commits), check with `git merge-base --is-ancestor <commit> main`, then push that
+branch. If the checkout can't take them (another session's uncommitted edits overlap), don't push:
+tell me. I deploy from the local checkout, so work that is only on GitHub is left out (this
+happened on 2026-12-01).
+
 Pushing and pulling: use whatever GitHub access works (SSH, or HTTPS with the gh credential
 helper, e.g. `git -c 'credential.helper=!gh auth git-credential' push https://github.com/<owner>/<repo>.git HEAD:<branch>`)
 and do not mention which one you used, or the state of the SSH agent, as long as it worked.
