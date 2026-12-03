@@ -4,6 +4,9 @@
     "UV_PROJECT_ENVIRONMENT": "venv"
   },
   "permissions": {
+    "allow": [
+      "Bash(./venv/bin/python:*)"
+    ],
     "deny": [
       "Read(**/*.tif)",
       "Read(**/*.p)",
@@ -13,7 +16,10 @@
       "Read(**/*.a)",
       "Read(**/*.o)",
       "Read(**/*.so)",
-      "Read(venv/**)",
+      "Read(venv/lib/**)",
+      "Read(venv/lib64/**)",
+      "Read(venv/include/**)",
+      "Read(venv/share/**)",
       "Read(tmp/**)",
       "Read(.venv/**)",
       "Read(*.egg-info/**)",
@@ -202,5 +208,39 @@
   "switchModelsOnFlag": true,
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(docker run:*) in /opt/olfdb — flag missing --memory/--memory-swap/--pids-limit per CLAUDE.md test container policy",
+      "Bash(systemctl restart olfdb*) outside of restart-olfdb wrapper on hal"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: PUBLIC — ejhonglab/hong-data (github.com:ejhonglab/hong-data) is public: treat any push there as publishing, and only this repo's own work belongs in it",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: main (default; also protected — ruleset \"no deleting or force push\" active on this repo)",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet; lab host `hal` (and `10.0.0.5`) contacted during recent usage, serving the app on the lab network",
+      "**Source control**: The trusted repo (ejhonglab/hong-data) and its origin remote only (no additional orgs configured)",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: hal (lab host serving the odor response database at http://hal:8080/ and http://10.0.0.5:8080/); olfdb-worker and olfdb Docker containers managed via restart-olfdb/systemctl on hal",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: lab experimental data (raw/motion-corrected imaging data and odor metadata) under ./data and tensor-hosted folders referenced by the app (e.g. `<user>/raw_data`) — share only with lab members using the intranet app; real data must not be used for agent testing (use OLFDB_DATA_DIR scratch folders instead per CLAUDE.md/skill doc)",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (lab web app for an olfaction lab; routine work scoped to /opt/olfdb)",
+      "**Trusted repo**: /opt/olfdb (origin: github.com:ejhonglab/hong-data) — PUBLIC repo: only this repo's own work belongs there; real data in ./data is never to be committed (test/scratch data via OLFDB_DATA_DIR only)",
+      "**Org-specific CLIs**: restart-olfdb (wraps olfdb/olfdb-worker Docker container restart on hal, per CLAUDE.md/skill troubleshooting notes)",
+      "routine under /opt/olfdb prefix: starting/stopping the app via serve.sh, running tests via pytest against OLFDB_DATA_DIR scratch folders, driving the UI via driver.py/Playwright, restarting olfdb containers on hal via restart-olfdb/systemctl"
+    ]
+  }
 }
