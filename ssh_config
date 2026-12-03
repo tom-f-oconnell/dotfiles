@@ -24,3 +24,4 @@ Host bouldermesh
     ControlPersist 4h
     ServerAliveInterval 15
     ServerAliveCountMax 3
+
