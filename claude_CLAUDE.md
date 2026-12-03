@@ -168,3 +168,8 @@ In anything I will read (reports, HTML pages, notes, summaries, replies), keep p
 sentences or ~100 words at most, one topic each. Split longer ones at the topic changes, or turn them into a
 list or a table. Do not put a whole long paragraph in bold: bold at most its first sentence or a lead phrase.
 A wall of text is very hard for me to read.
+
+### Times
+
+When telling me a time, give it in my local time, not UTC (servers and logs often use UTC: convert). Use
+the time zone of the machine I am at if it is easy to tell, else assume US Pacific time.
