@@ -46,8 +46,13 @@ Do not add `-y` to any `sudo apt install` commands in any instructions you write
 similar flags to force no user interaction for commands that can fundamentally change
 system behavior.
 
-When you recommend a command for me to run myself, also copy it to my clipboard, so that I
-don't have to select it, and say that you did, but still show the command too. Copy it
+When you recommend a command for me to run myself that is too long to fit on one line of my
+terminal, also copy it to my clipboard, so that I don't have to select it across its wrapped
+lines (which adds whitespace that breaks it), and say that you did, but still show the command
+too. A command that fits on one line I select myself: don't copy it. For the width, read the
+terminal size of the Claude Code process's tty (`stty size < /dev/pts/<n>`, found as below),
+less a few columns for the margin a code block is shown with; if you can't tell, ask me, and we
+can test where it wraps. Copy it
 without a trailing newline, so that pasting it doesn't run it. If I've said I mean to run
 several, copy only the first, and copy each next one only once I've said the one before
 worked. Find the Claude Code process (an ancestor of your shell) and read its environment
