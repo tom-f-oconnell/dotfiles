@@ -178,3 +178,9 @@ A wall of text is very hard for me to read.
 
 When telling me a time, give it in my local time, not UTC (servers and logs often use UTC: convert). Use
 the time zone of the machine I am at if it is easy to tell, else assume US Pacific time.
+
+### Reminders
+
+When you schedule a check-in or reminder and also write a note so that a future session picks it up, just tell me the
+time and that you wrote the note for future sessions. Don't explain that this session's reminder only runs while the
+session is open, or similar caveats: I know.
