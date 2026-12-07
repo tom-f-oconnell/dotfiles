@@ -4,6 +4,7 @@
 
 # Installed by hand
 apt-transport-https
+autossh
 avr-libc
 avrdude
 binutils-arm-none-eabi

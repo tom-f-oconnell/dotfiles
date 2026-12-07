@@ -3929,7 +3929,8 @@ function cbg() {
 # Forwards a port here to one on (or reachable from) a remote host, over ssh, until
 # interrupted. E.g. `tunnel bouldermesh 36184` makes a server bouldermesh only listens for
 # on its loopback reachable here at localhost:36184. Says when it's forwarding, and saves
-# each run that got that far, for `tunnel -r` to run again.
+# each run that got that far, for `tunnel -r` to run again. Reconnects when dropped, if
+# autossh is installed.
 #
 # Usage: tunnel [<user>@]<host> [<address>] <port> [<local port>]
 #        tunnel -r
@@ -4005,11 +4006,25 @@ function tunnel() {
     printf -v q_msg %q "tunnel: forwarding localhost:$local_port -> $bound:$port on $host (Ctrl+C to stop)"
     cmd="mkdir -p $q_dir && printf '%s\n' $q_entry >> $q_hist; echo $q_msg"
 
-    echo "tunnel: connecting to $host..."
     # (ExitOnForwardFailure, so ssh exits, rather than staying connected and forwarding
-    # nothing, if e.g. the local port is taken)
-    ssh -N -o ExitOnForwardFailure=yes -o PermitLocalCommand=yes \
-        -o "LocalCommand=${cmd//%/%%}" -L "$local_port:$bound:$port" "$host"
+    # nothing, if e.g. the local port is taken; keepalives, so a connection the network
+    # dropped ends within ~45 s, rather than leaving the port to hang)
+    # (-S none: a connection of its own, not one shared with other ssh commands (as
+    # ControlMaster sets up), whose ssh would keep forwarding after this one ended, and
+    # never runs LocalCommand)
+    local -a opts=(-N -S none -o ExitOnForwardFailure=yes -o ServerAliveInterval=15
+        -o ServerAliveCountMax=3 -o PermitLocalCommand=yes -o "LocalCommand=${cmd//%/%%}"
+        -L "$local_port:$bound:$port")
+    if command -v autossh > /dev/null; then
+        # autossh connects again whenever ssh ends with an error, except when the first
+        # connection does so within 30 s. (-M 0: no monitoring port of its own, relying on
+        # the keepalives)
+        echo "tunnel: connecting to $host (with autossh, reconnecting if dropped)..."
+        autossh -M 0 "${opts[@]}" "$host"
+    else
+        echo "tunnel: connecting to $host..."
+        ssh "${opts[@]}" "$host"
+    fi
 }
 
 # Prints tunnel's past runs from history file $1, latest first, and only the latest of
