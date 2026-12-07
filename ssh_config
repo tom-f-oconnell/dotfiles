@@ -24,4 +24,6 @@ Host bouldermesh
     ControlPersist 4h
     ServerAliveInterval 15
     ServerAliveCountMax 3
+    # A tunnel (-L) whose port can't be forwarded ends at once, rather than seeming to work
+    ExitOnForwardFailure yes
 
