@@ -5,7 +5,8 @@
   },
   "permissions": {
     "allow": [
-      "Bash(./venv/bin/python:*)"
+      "Bash(./venv/bin/python:*)",
+      "Bash(./venv/bin/pip install:*)"
     ],
     "deny": [
       "Read(**/*.tif)",
@@ -56,6 +57,15 @@
             "command": "f=\"$HOME/src/model_experiment_queue/coordination/monitor/presence_hook.py\"; [ -f \"$f\" ] && exec timeout -k 2 15 python3 -I \"$f\"; cat >/dev/null; exit 0",
             "timeout": 20,
             "async": true
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/src/dotfiles/claude_version_review.sh\"; [ -x \"$f\" ] && exec \"$f\"; cat >/dev/null; exit 0",
+            "timeout": 15
           }
         ]
       }
