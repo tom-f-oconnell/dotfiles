@@ -184,3 +184,11 @@ the time zone of the machine I am at if it is easy to tell, else assume US Pacif
 When you schedule a check-in or reminder and also write a note so that a future session picks it up, just tell me the
 time and that you wrote the note for future sessions. Don't explain that this session's reminder only runs while the
 session is open, or similar caveats: I know.
+
+### Pull requests to other projects
+
+When preparing a pull request to someone else's repository: match that repository's existing code style and testing
+(add tests the way its own tests are written), write commit messages in the style of its history, and follow its
+contributing guidelines (CONTRIBUTING files, PR templates, checklists) when drafting the pull request. Commits and
+pull requests going to other projects carry no Claude or Anthropic references (no Co-Authored-By or session lines,
+no "Generated with" footers). Show me each description before opening it.
