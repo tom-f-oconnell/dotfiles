@@ -88,8 +88,9 @@ this on 2026-11-07 and again on 2026-11-11, killing others' running jobs).
 
 ### Sam's data
 
-Never access any amount of Sam's data (e.g. anything under `/local/tensor/Sam`, or copies of it),
-for testing or any other purpose.
+Never access any amount of Sam's data, for testing or any other purpose: anything in a folder named
+`Sam` on any lab network share, whatever its name or mount point (e.g. `/local/tensor/Sam`, or the
+same on `tensor-archive`, `tensor-nightly`, `matrix`, `storage` or any added later), or copies of it.
 
 ### READMEs
 
