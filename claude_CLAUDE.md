@@ -92,6 +92,10 @@ Never access any amount of Sam's data, for testing or any other purpose: anythin
 `Sam` on any lab network share, whatever its name or mount point (e.g. `/local/tensor/Sam`, or the
 same on `tensor-archive`, `tensor-nightly`, `matrix`, `storage` or any added later), or copies of it.
 
+One exception: if I ask, you may start al-diag-seg's own training with Sam's flies in the training set, as long
+as you never look at their files or at what a fit writes for one of their flies, and never use them to work on
+the code (hold out, score, debug and tune on other people's flies). Details are in al-diag-seg's `AGENTS.md`.
+
 ### READMEs
 
 READMEs should be concise, starting with only a ~2-3 sentence summary of the project,
