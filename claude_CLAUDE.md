@@ -86,6 +86,11 @@ afterwards. hal is shared, and its earlyoom kills Python processes first when me
 low, whoever is using the memory (a `yes y | script` test in an unlimited container did
 this on 2026-11-07 and again on 2026-11-11, killing others' running jobs).
 
+### Sam's data
+
+Never access any amount of Sam's data (e.g. anything under `/local/tensor/Sam`, or copies of it),
+for testing or any other purpose.
+
 ### READMEs
 
 READMEs should be concise, starting with only a ~2-3 sentence summary of the project,
