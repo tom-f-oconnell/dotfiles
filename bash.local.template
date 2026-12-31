@@ -7,7 +7,9 @@
 # apart, write commented-out code with no space after the '#', and prose with one.
 
 # used by some of my data acquisition / analysis tools
-#export HONG_NAS="/mnt/nas"
+# (where tensor is mounted: /local/tensor on hal, /mnt/tensor on atlas. HONG2P_DATA below
+# has priority over it)
+#export HONG_NAS="/mnt/tensor"
 
 # Used this in place of HONG_NAS on my home computer
 #export HONG2P_DATA="$HOME/2p_data"
